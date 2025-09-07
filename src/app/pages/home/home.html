@@ -1,0 +1,144 @@
+<body class="bg-gray-50 text-gray-900">
+  <app-header></app-header>
+  <section
+    class="bg-gradient-to-r from-secondPrimary-600 to-secondPrimary-800 text-white py-20"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold mb-6">
+        Premium Fashion for Egypt
+      </h2>
+      <p class="text-xl md:text-2xl mb-8 opacity-90">
+        Discover the latest trends in Egyptian fashion with StyleHub
+      </p>
+      <button
+        onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})"
+        class="bg-white text-secondPrimary-600 hover:bg-gray-100 px-8 py-3 rounded-lg text-lg font-semibold transition-colors"
+      >
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <section id="products" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-3xl font-bold text-center mb-12">Featured Products</h3>
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        id="products-grid"
+      >
+        <div
+          *ngFor="let product of products"
+          class="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+        >
+          <img
+            [src]="product.images[0]"
+            [alt]="product.title"
+            class="w-full h-64 object-cover cursor-pointer"
+          />
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 border border-primary-200"
+                >{{ product.categories }}</span
+              >
+              <div class="flex items-center">
+                <svg
+                  class="w-4 h-4 text-yellow-400 fill-current"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"
+                  />
+                </svg>
+                <span class="text-sm text-gray-600 ml-1">{{
+                  product.rate
+                }}</span>
+              </div>
+            </div>
+            <h3
+              class="text-lg font-semibold mb-2 cursor-pointer hover:text-primary-600"
+            >
+              {{ product.title }}
+            </h3>
+            <p class="text-gray-600 text-sm mb-4">{{ product.description }}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-primary-600"
+                >EGP {{ product.price }}</span
+              >
+              <button
+                class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-3xl font-bold text-center mb-12">
+        What Our Customers Say
+      </h3>
+      <div *ngIf="testimonials" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          *ngFor="let testimonial of testimonials"
+          class="bg-white rounded-lg shadow-sm p-6"
+        >
+          <!-- Avatar + Name + Email + Location -->
+          <div class="flex items-center mb-4 gap-3">
+            <img
+              [src]="testimonial.user.avatar"
+              [alt]="testimonial.user.name"
+              class="w-12 h-12 rounded-full object-cover border"
+            />
+            <div>
+              <p class="font-semibold">{{ testimonial.user.name }}</p>
+              <p class="text-sm text-gray-500">{{ testimonial.user.email }}</p>
+              <div
+                *ngIf="testimonial.user.location"
+                class="flex items-center gap-1"
+              >
+                <lucide-icon
+                  [img]="location"
+                  class="w-4 h-4 text-gray-400"
+                ></lucide-icon>
+                <p class="text-xs text-gray-400">
+                  {{ testimonial.user.location }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Stars -->
+          <div class="flex items-center mb-4">
+            <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+              <svg
+                class="w-5 h-5"
+                [ngClass]="
+                  testimonial.rating >= star
+                    ? 'text-yellow-400 fill-current'
+                    : 'text-gray-300 fill-current'
+                "
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"
+                />
+              </svg>
+            </ng-container>
+          </div>
+
+          <!-- Comment -->
+          <p class="text-gray-600 mb-4">
+            {{ testimonial.comment }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-footer></app-footer>
+</body>

@@ -1,1 +1,118 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0); /* Clean white background */
+  --foreground: oklch(0.278 0 0); /* Dark gray text (#374151) */
+  --card: oklch(0.984 0.013 220); /* Soft blue card background */
+  --card-foreground: oklch(0.278 0 0); /* Dark gray text on cards */
+  --popover: oklch(1 0 0); /* White popover background */
+  --popover-foreground: oklch(0.278 0 0); /* Dark gray popover text */
+  --primary: oklch(0.506 0.177 220); /* Primary blue (#1d4ed8) */
+  --primary-foreground: oklch(1 0 0); /* White text on primary */
+  --secondary: oklch(0.764 0.184 220); /* Accent blue (#3b82f6) */
+  --secondary-foreground: oklch(0.278 0 0); /* Dark text on secondary */
+  --muted: oklch(0.984 0.002 106.4); /* Very light gray (#f9fafb) */
+  --muted-foreground: oklch(0.378 0 0); /* Medium gray text (#4b5563) */
+  --accent: oklch(0.764 0.184 220); /* Accent blue (#3b82f6) */
+  --accent-foreground: oklch(1 0 0); /* White text on accent */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for errors */
+  --destructive-foreground: oklch(1 0 0); /* White text on destructive */
+  --border: oklch(0.922 0.003 106.4); /* Light border (#e5e7eb) */
+  --input: oklch(0.984 0.013 220); /* Light blue input background */
+  --ring: oklch(0.506 0.177 220 / 0.5); /* Primary blue focus ring */
+  --chart-1: oklch(0.506 0.177 220); /* Chart color 1 - primary blue */
+  --chart-2: oklch(0.764 0.184 220); /* Chart color 2 - accent blue */
+  --chart-3: oklch(0.569 0.175 199.2); /* Chart color 3 - light blue */
+  --chart-4: oklch(0.406 0.177 220); /* Chart color 4 - dark blue */
+  --chart-5: oklch(0.664 0.184 220); /* Chart color 5 - medium blue */
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: oklch(0.984 0.002 106.4); /* Light sidebar background */
+  --sidebar-foreground: oklch(0.278 0 0); /* Dark sidebar text */
+  --sidebar-primary: oklch(1 0 0); /* White sidebar primary */
+  --sidebar-primary-foreground: oklch(
+    0.278 0 0
+  ); /* Dark text on sidebar primary */
+  --sidebar-accent: oklch(0.764 0.184 220); /* Accent sidebar color - blue */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White text on sidebar accent */
+  --sidebar-border: oklch(0.922 0.003 106.4); /* Light sidebar border */
+  --sidebar-ring: oklch(0.506 0.177 220 / 0.5); /* Sidebar focus ring - blue */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.764 0.184 220); /* Accent blue as primary in dark mode */
+  --primary-foreground: oklch(0.145 0 0); /* Dark text on primary */
+  --secondary: oklch(
+    0.506 0.177 220
+  ); /* Primary blue as secondary in dark mode */
+  --secondary-foreground: oklch(0.985 0 0); /* Light text on secondary */
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.764 0.184 220); /* Accent blue */
+  --accent-foreground: oklch(0.145 0 0); /* Dark text on accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.764 0.184 220 / 0.5); /* Accent blue focus ring */
+  --chart-1: oklch(0.764 0.184 220); /* Chart color 1 - accent blue */
+  --chart-2: oklch(0.506 0.177 220); /* Chart color 2 - primary blue */
+  --chart-3: oklch(0.569 0.175 199.2); /* Chart color 3 - light blue */
+  --chart-4: oklch(0.664 0.184 220); /* Chart color 4 - medium blue */
+  --chart-5: oklch(0.406 0.177 220); /* Chart color 5 - dark blue */
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.764 0.184 220); /* Blue sidebar primary */
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.764 0.184 220 / 0.5); /* Blue sidebar ring */
+}
+
+
+
+
+
+
+
+      @keyframes rotate {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes animate-stroke {
+        0% {
+          stroke-dasharray: 1, 200;
+          stroke-dashoffset: 0;
+          stroke: #2563eb;
+        }
+        50% {
+          stroke-dasharray: 89, 200;
+          stroke-dashoffset: -35;
+          stroke: #3b82f6;
+        }
+        100% {
+          stroke-dasharray: 89, 200;
+          stroke-dashoffset: -124;
+          stroke: #60a5fa;
+        }
+      }
+      .loader {
+        animation: rotate 1.5s linear infinite;
+      }
+      .loader circle {
+        fill: none;
+        stroke-width: 5;
+        stroke-linecap: round;
+        animation: animate-stroke 1.5s ease-in-out infinite;
+      }

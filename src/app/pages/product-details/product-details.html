@@ -1,0 +1,92 @@
+<app-header></app-header>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" *ngIf="product">
+  <div class="mb-6 cursor-pointer">
+    <a
+      routerLink="/"
+      class="text-productPrimary-600 hover:text-productPrimary-500 font-medium flex items-center"
+    >
+      <lucide-icon class="mr-1" [img]="backIcon"></lucide-icon> Back to Products
+    </a>
+  </div>
+  <div id="product-detail-content">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div>
+        <img
+          [src]="product.images[0]"
+          [alt]="product.title"
+          class="w-full h-96 object-cover rounded-lg"
+        />
+
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <img
+            *ngFor="let img of product.images; let i = index"
+            [src]="img"
+            [alt]="product.title"
+            class="w-full h-24 object-cover rounded cursor-pointer"
+            [ngClass]="{ 'border-2 border-productPrimary-500': i === 0 }"
+          />
+        </div>
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold mb-4">{{ product.title }}</h1>
+
+        <div class="flex items-center mb-4">
+          <div class="flex text-yellow-400 mr-2">
+            <ng-container *ngFor="let star of [].constructor(5); let i = index">
+              <svg
+                class="w-7 h-7"
+                [ngClass]="
+                  i < product.rate
+                    ? 'fill-current text-yellow-400'
+                    : 'fill-current text-gray-300'
+                "
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"
+                />
+              </svg>
+            </ng-container>
+          </div>
+
+          <span class="text-gray-600"
+            >({{ product.comments.length }} reviews)</span
+          >
+        </div>
+
+        <p class="text-3xl font-bold text-productPrimary-600 mb-6">
+          EGP {{ product.price }}
+        </p>
+
+        <p class="text-gray-600 mb-6">{{ product.description }}</p>
+
+        <div class="flex items-center space-x-4 mb-8">
+          <div class="flex items-center border border-gray-300 rounded">
+            <button
+              class="px-3 py-2 hover:bg-gray-100"
+              (click)="decreaseQuantity()"
+            >
+              -
+            </button>
+            <span class="px-4 py-2">{{ quantity }}</span>
+            <button
+              class="px-3 py-2 hover:bg-gray-100"
+              (click)="increaseQuantity()"
+            >
+              +
+            </button>
+          </div>
+          <button
+            (click)="addToCart(product.id)"
+            class="flex-1 bg-productPrimary-600 hover:bg-productPrimary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

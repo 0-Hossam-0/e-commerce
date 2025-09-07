@@ -1,0 +1,193 @@
+<app-header></app-header>
+<main class="container mx-auto px-4 py-8">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-black text-foreground mb-4">Contact Us</h1>
+      <p class="text-lg text-muted-foreground">
+        We're here to help! Get in touch with our customer service team.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="bg-card border border-border rounded-lg p-8">
+        <h2 class="text-2xl font-black text-card-foreground mb-6">
+          Send us a message
+        </h2>
+
+        <form class="space-y-6">
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Inquiry Type</label
+            >
+            <select
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+            >
+              <option value="">Select inquiry type</option>
+              <option value="complaint">Complaint</option>
+              <option value="question">General Question</option>
+              <option value="order">Order Issue</option>
+              <option value="return">Return/Exchange</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Full Name</label
+            >
+            <input
+              type="text"
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+              placeholder="Enter your email address"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Order Number (if applicable)</label
+            >
+            <input
+              type="text"
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+              placeholder="Enter your order number"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Subject</label
+            >
+            <input
+              type="text"
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+              placeholder="Brief description of your inquiry"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-card-foreground mb-2"
+              >Message</label
+            >
+            <textarea
+              rows="5"
+              class="w-full bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring"
+              placeholder="Please provide details about your inquiry..."
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <div class="space-y-8">
+        <div class="bg-card border border-border rounded-lg p-8">
+          <h2 class="text-2xl font-black text-card-foreground mb-6">
+            Get in Touch
+          </h2>
+
+          <div class="space-y-6">
+            <div class="flex items-start space-x-4">
+              <div
+                class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+              >
+                <lucide-icon [img]="emailIcon"></lucide-icon>
+                <i
+                  data-lucide="mail"
+                  class="w-5 h-5 text-primary-foreground"
+                ></i>
+              </div>
+
+              <div>
+                <h3 class="font-semibold text-card-foreground mb-1">Email</h3>
+                <p class="text-muted-foreground">support@stylehub.com</p>
+                <p class="text-sm text-muted-foreground">
+                  We'll respond within 24 hours
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div
+                class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+              >
+                <lucide-icon [img]="phoneIcon"></lucide-icon>
+                <i
+                  data-lucide="phone"
+                  class="w-5 h-5 text-primary-foreground"
+                ></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-card-foreground mb-1">Phone</h3>
+                <p class="text-muted-foreground">+20 123 456 7890</p>
+                <p class="text-sm text-muted-foreground">Sun-Thu: 9AM-6PM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div>
+                <lucide-icon [img]="responseTimeIcon"></lucide-icon>
+                <i
+                  class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                  data-lucide="clock"
+                  class="w-5 h-5 text-primary-foreground"
+                ></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-card-foreground mb-1">
+                  Response Time
+                </h3>
+                <p class="text-muted-foreground">Email: Within 24 hours</p>
+                <p class="text-muted-foreground">Phone: Immediate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-muted border border-border rounded-lg p-8">
+          <h3 class="text-xl font-black text-foreground mb-4">Quick Answers</h3>
+          <p class="text-muted-foreground mb-4">
+            Looking for quick answers? Check our FAQ section for common
+            questions about orders, shipping, and returns.
+          </p>
+          <a
+            [routerLink]="['/faq']"
+            class="inline-flex items-center text-white bg-primary text-primary-foreground px-6 gap-2 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+          >
+            <lucide-icon [img]="questionIcon"></lucide-icon>
+            Visit FAQ
+          </a>
+        </div>
+
+        <div class="bg-card border border-border rounded-lg p-8">
+          <h3 class="text-xl font-black text-card-foreground mb-4">
+            Business Hours
+          </h3>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span class="text-muted-foreground">Sunday - Thursday</span>
+              <span class="text-card-foreground">9:00 AM - 6:00 PM</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted-foreground">Friday - Saturday</span>
+              <span class="text-card-foreground">Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<app-footer></app-footer>

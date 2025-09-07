@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - StyleHub Egypt</title>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div
+      class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="max-w-md w-full space-y-8">
+        <div>
+          <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            Sign in to your account
+          </h2>
+          <p class="mt-2 text-center text-sm text-gray-600">
+            Or
+            <a
+              [routerLink]="['/signup']"
+              class="font-medium text-secondPrimary-600 hover:text-secondPrimary-500"
+              >Create a new account</a
+            >
+          </p>
+        </div>
+        <form [formGroup]="signInForm" (ngSubmit)="handleSignIn()" class="mt-8 space-y-6">
+          <div class="rounded-md shadow-sm -space-y-px">
+            <div>
+              <label for="signin-email" class="sr-only">Email address</label>
+              <input
+                id="signin-email"
+                formControlName="email"
+                type="email"
+                required
+                class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-secondPrimary-500 focus:border-secondPrimary-500 focus:z-10 sm:text-sm"
+                [class.border-red-500]="signInForm.get('email')?.touched && signInForm.get('email')?.invalid"
+                placeholder="Email address"
+              />
+              <div *ngIf="signInForm.get('email')?.touched && signInForm.get('email')?.invalid" class="text-red-500 text-xs mt-1">
+                <span *ngIf="signInForm.get('email')?.errors?.['required']">Email is required</span>
+                <span *ngIf="signInForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+              </div>
+            </div>
+            <div class="relative">
+              <label for="signin-password" class="sr-only">Password</label>
+              <input
+                id="signin-password"
+                formControlName="password"
+                [type]="isPasswordVisible ? 'text' : 'password'"
+                required
+                class="appearance-none rounded-none relative block w-full px-3 py-2 pr-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-secondPrimary-500 focus:border-secondPrimary-500 focus:z-10 sm:text-sm"
+                [class.border-red-500]="signInForm.get('password')?.touched && signInForm.get('password')?.invalid"
+                placeholder="Password"
+              />
+              <button
+                type="button"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center"
+              >
+                <lucide-icon
+                  class="h-5 w-5 text-gray-400 z-50"
+                  *ngIf="isPasswordVisible"
+                  (click)="isPasswordVisible = false"
+                  [img]="eyeIcon"
+                ></lucide-icon>
+                <lucide-icon
+                  class="h-5 w-5 text-gray-400 z-50"
+                  *ngIf="!isPasswordVisible"
+                  (click)="isPasswordVisible = true"
+                  [img]="eyeOffIcon"
+                ></lucide-icon>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="rounded-md bg-red-50 p-4 mb-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-red-700">{{ errorMessage }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              [disabled]="isLoading || !signInForm.valid"
+              class="group relative w-full flex items-center justify-center py-3 px-4 border border-transparent text-base font-semibold rounded-lg text-white bg-secondPrimary-600 hover:bg-secondPrimary-700 transform transition duration-200 ease-in-out hover:scale-[1.02] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondPrimary-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <!-- Lock Icon -->
+              <div *ngIf="!isLoading" class="absolute left-0 inset-y-0 flex items-center pl-3">
+                <svg class="h-5 w-5 text-secondPrimary-500 group-hover:text-secondPrimary-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                </svg>
+              </div>
+
+              <!-- Loading Dots -->
+              <div *ngIf="isLoading" class="absolute left-0 inset-y-0 flex items-center pl-3">
+                <div class="flex gap-1">
+                  <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  <div class="w-2 h-2 bg-white rounded-full animate-pulse [animation-delay:0.2s]"></div>
+                  <div class="w-2 h-2 bg-white rounded-full animate-pulse [animation-delay:0.4s]"></div>
+                </div>
+              </div>
+
+              <!-- Button Text -->
+              <div class="ml-8">
+                {{ isLoading ? 'Signing in...' : 'Sign in' }}
+              </div>
+            </button>
+          </div>
+
+          <div class="text-center">
+            <a
+              [routerLink]="['/']"
+              class="text-secondPrimary-600 hover:text-secondPrimary-500 text-sm font-medium"
+              >← Back to Home</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,626 @@
+<app-header></app-header>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex gap-8">
+    <aside class="w-64 flex-shrink-0">
+      <div
+        class="bg-muted border border-gray-200 rounded-radius p-6 sticky top-24"
+      >
+        <h2 class="font-display text-lg font-semibold text-gray-900 mb-6">
+          Filters
+        </h2>
+
+        <div class="mb-6">
+          <h3 class="font-display text-sm font-medium text-gray-900 mb-3">
+            Categories
+          </h3>
+          <div class="space-y-2">
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                Electronics
+              </span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                Clothing
+              </span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                Home & Garden
+              </span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                Sports
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="font-display text-sm font-medium text-gray-900 mb-3">
+            Price Range
+          </h3>
+          <div class="space-y-3">
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              value="500"
+              class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+            />
+            <div class="flex justify-between text-sm text-secondary">
+              <span>$0</span>
+              <span>$1000+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="font-display text-sm font-medium text-gray-900 mb-3">
+            Rating
+          </h3>
+          <div class="space-y-2">
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                ⭐⭐⭐⭐⭐ 5 Stars
+              </span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                ⭐⭐⭐⭐ 4+ Stars
+              </span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <span
+                class="flex items-center w-full px-3 py-2 text-sm text-gray-900 rounded-radius hover:bg-white transition-colors peer-checked:bg-primary peer-checked:text-white"
+              >
+                ⭐⭐⭐ 3+ Stars
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button
+          class="w-full bg-secondary text-white py-2 px-4 rounded-radius font-medium hover:opacity-90 transition-opacity"
+        >
+          Clear All Filters
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center space-x-4">
+          <span class="text-secondary">Showing 1-12 of 48 products</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <select
+            class="bg-muted border border-gray-300 rounded-radius px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            <option>Sort by: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Customer Rating</option>
+            <option>Newest</option>
+          </select>
+          <div
+            class="flex border border-gray-300 rounded-radius overflow-hidden"
+          >
+            <button class="p-2 bg-primary text-white">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                ></path>
+              </svg>
+            </button>
+            <button class="p-2 bg-white text-secondary hover:text-gray-900">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8"
+      >
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Wireless Headphones"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Wireless Bluetooth Headphones
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(124)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$89.99</span
+                >
+                <span class="text-sm text-secondary line-through">$129.99</span>
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Smartphone Case"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Premium Leather Phone Case
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(89)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$24.99</span
+                >
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Fitness Tracker"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Smart Fitness Tracker
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(156)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$149.99</span
+                >
+                <span class="text-sm text-secondary line-through">$199.99</span>
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Coffee Mug"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Ceramic Coffee Mug Set
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(67)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$34.99</span
+                >
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Laptop Stand"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Adjustable Laptop Stand
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(203)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$59.99</span
+                >
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Desk Lamp"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              LED Desk Lamp
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(91)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$79.99</span
+                >
+                <span class="text-sm text-secondary line-through">$99.99</span>
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Water Bottle"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Insulated Water Bottle
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(178)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$19.99</span
+                >
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white border border-gray-200 rounded-radius overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="aspect-square bg-muted relative">
+            <img
+              src="/placeholder.svg?height=300&width=300"
+              alt="Backpack"
+              class="w-full h-full object-cover"
+            />
+            <button
+              class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-muted transition-colors"
+            >
+              <svg
+                class="h-4 w-4 text-secondary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-medium text-gray-900 mb-2">
+              Travel Backpack
+            </h3>
+            <div class="flex items-center mb-2">
+              <div class="flex text-accent">⭐⭐⭐⭐⭐</div>
+              <span class="text-sm text-secondary ml-2">(245)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="font-display font-semibold text-gray-900"
+                  >$129.99</span
+                >
+                <span class="text-sm text-secondary line-through">$159.99</span>
+              </div>
+              <button
+                class="bg-primary text-white px-4 py-2 rounded-radius font-medium hover:opacity-90 transition-opacity"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center space-x-2">
+        <button
+          class="px-3 py-2 text-secondary hover:text-gray-900 border border-gray-300 rounded-radius hover:bg-muted transition-colors"
+        >
+          Previous
+        </button>
+        <button class="px-3 py-2 bg-primary text-white rounded-radius">
+          1
+        </button>
+        <button
+          class="px-3 py-2 text-secondary hover:text-gray-900 border border-gray-300 rounded-radius hover:bg-muted transition-colors"
+        >
+          2
+        </button>
+        <button
+          class="px-3 py-2 text-secondary hover:text-gray-900 border border-gray-300 rounded-radius hover:bg-muted transition-colors"
+        >
+          3
+        </button>
+        <button
+          class="px-3 py-2 text-secondary hover:text-gray-900 border border-gray-300 rounded-radius hover:bg-muted transition-colors"
+        >
+        4
+      </button>
+        <button
+          class="px-3 py-2 text-secondary hover:text-gray-900 border border-gray-300 rounded-radius hover:bg-muted transition-colors"
+        >
+          Next
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+<app-footer></app-footer>
+
+<script>
+  // Search functionality
+  document
+    .getElementById("searchInput")
+    .addEventListener("input", function (e) {
+      const searchTerm = e.target.value.toLowerCase();
+      // Add search logic here
+      console.log("Searching for:", searchTerm);
+    });
+
+  // Filter functionality
+  document.querySelectorAll(".filter-checkbox").forEach((checkbox) => {
+    checkbox.addEventListener("change", function () {
+      // Add filter logic here
+      console.log(
+        "Filter changed:",
+        this.nextElementSibling.textContent.trim()
+      );
+    });
+  });
+
+  // Add to cart functionality
+  document.querySelectorAll("button").forEach((button) => {
+    if (button.textContent.includes("Add to Cart")) {
+      button.addEventListener("click", function () {
+        // Add to cart logic here
+        console.log("Added to cart");
+        this.textContent = "Added!";
+        setTimeout(() => {
+          this.textContent = "Add to Cart";
+        }, 2000);
+      });
+    }
+  });
+</script>

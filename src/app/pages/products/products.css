@@ -1,0 +1,21 @@
+
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-sans { font-family: 'DM Sans', sans-serif; }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-checkbox:checked + .filter-label {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .price-range-slider {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }

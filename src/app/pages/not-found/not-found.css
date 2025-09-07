@@ -1,0 +1,94 @@
+/* styles.css (add to your global styles) */
+
+/* map your Tailwind palette to CSS variables so plain CSS can reuse them */
+:root{
+  /* primary / productPrimary */
+  --primary: #2563eb;          /* primary */
+  --productPrimary-50: #eff6ff;
+  --productPrimary-100: #dbeafe;
+  --productPrimary-200: #bfdbfe;
+  --productPrimary-300: #93c5fd;
+  --productPrimary-400: #60a5fa;
+  --productPrimary-500: #3b82f6;
+  --productPrimary-600: #2563eb;
+  --productPrimary-700: #1d4ed8;
+  --productPrimary-800: #1e40af;
+  --productPrimary-900: #1e3a8a;
+
+  /* other palette */
+  --secondPrimary-50: #eff6ff;
+  --secondPrimary-100: #dbeafe;
+  --secondPrimary-200: #bfdbfe;
+  --secondPrimary-300: #93c5fd;
+  --secondPrimary-400: #60a5fa;
+  --secondPrimary-500: #3b82f6;
+  --secondPrimary-600: #2563eb;
+  --secondPrimary-700: #1d4ed8;
+  --secondPrimary-800: #1e40af;
+  --secondPrimary-900: #1e3a8a;
+
+  --secondary: #64748b;
+  --accent: #f59e0b;
+  --muted: #f8fafc;
+}
+
+/* ensure body fallback styles match the template classes */
+body {
+  background: var(--muted);
+  color: var(--secondary);
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* animations (unchanged timing) */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* slow bounce for the small floating dots */
+.animate-bounce-slow {
+  animation: bounce-slow 2s infinite;
+}
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* hover lift uses productPrimary color for subtle shadow */
+.hover-lift {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12); /* uses --productPrimary-600 color as rgba */
+}
+
+/* small focus outline using accent for accessibility */
+a:focus, button:focus {
+  outline: 3px solid rgba(245, 158, 11, 0.18); /* accent (--accent) */
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* subtle card border using productPrimary-100 */
+.card-border {
+  border: 1px solid var(--productPrimary-100);
+  background: var(--productPrimary-50);
+  color: var(--secondary);
+}
+
+/* example utility for the small floating dots (if you need specific color overrides) */
+.floating-dot--accent { background: var(--accent); }
+.floating-dot--secondary { background: var(--secondary); border: 2px solid var(--primary); }
+.floating-dot--muted { background: var(--muted); border: 1px solid var(--accent); }
+
+/* small accessibility tweak for footer links contrast (optional) */
+footer a {
+  color: var(--secondary);
+}
+footer a:hover {
+  color: var(--accent);
+}

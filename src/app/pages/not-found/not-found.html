@@ -1,0 +1,168 @@
+<body class="h-full bg-background text-foreground font-sans">
+  <div class="min-h-full flex flex-col">
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-4 py-12">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Illustration Section -->
+        <div class="mb-12">
+          <div class="relative inline-block">
+            <!-- Large 404 Number -->
+            <div
+              class="font-display text-8xl md:text-9xl font-bold text-primary opacity-20 animate-float"
+            >
+              404
+            </div>
+
+            <!-- Floating Elements -->
+            <div
+              class="absolute -top-4 -right-4 w-8 h-8 bg-accent rounded-full animate-bounce-slow"
+            ></div>
+            <div
+              class="absolute -bottom-2 -left-6 w-6 h-6 bg-secondary border-2 border-primary rounded-full animate-bounce-slow"
+              style="animation-delay: 0.5s"
+            ></div>
+            <div
+              class="absolute top-1/2 -right-8 w-4 h-4 bg-muted border border-accent rounded-full animate-bounce-slow"
+              style="animation-delay: 1s"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Header Section -->
+        <div class="mb-12">
+          <h1
+            class="font-display text-4xl md:text-5xl font-bold text-foreground mb-4"
+          >
+            Oops! We can't find that page.
+          </h1>
+          <p
+            class="font-sans text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto"
+          >
+            But don't worry, let's help you find your way back to something
+            amazing!
+          </p>
+        </div>
+
+        <!-- Navigation Options -->
+        <div class="mb-16">
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <a [routerLink]="['/']">
+              <button
+                class="bg-primary text-white px-8 py-4 rounded-lg font-sans font-medium text-lg hover-lift hover:opacity-90 transition-all duration-200 shadow-lg"
+              >
+                <svg
+                  class="w-5 h-5 inline-block mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                  ></path>
+                </svg>
+                Go to Homepage
+              </button>
+            </a>
+            <a [routerLink]="['/contact-us']">
+              <button
+                class="bg-secondary text-white px-8 py-4 rounded-lg font-sans font-medium text-lg hover-lift hover:bg-opacity-80 transition-all duration-200 border border-border"
+              >
+                <svg
+                  class="w-5 h-5 inline-block mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  ></path>
+                </svg>
+                Contact Support
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- Helpful Links Section -->
+        <div class="bg-card rounded-xl p-8 mb-12 border border-border">
+          <h2
+            class="font-display text-2xl font-semibold text-card-foreground mb-6"
+          >
+            Looking for something specific?
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-primary rounded-lg mx-auto mb-4 flex items-center justify-center"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="font-sans font-semibold text-black mb-2">
+                Search Products
+              </h3>
+              <p class="font-sans text-sm text-black mb-3">
+                Find what you're looking for in our catalog
+              </p>
+              <a
+                [routerLink]="['/products']"
+                class="font-sans text-card-foreground hover:underline text-sm font-medium"
+                >Browse All →</a
+              >
+            </div>
+
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-accent rounded-lg mx-auto mb-4 flex items-center justify-center"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="font-sans font-semibold text-black mb-2">
+                Help Center
+              </h3>
+              <p class="font-sans text-sm text-black mb-3">
+                Get answers to common questions
+              </p>
+              <a
+                [routerLink]="['/faq']"
+                class="font-sans text-card-foreground hover:underline text-sm font-medium"
+                >Visit FAQ →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>

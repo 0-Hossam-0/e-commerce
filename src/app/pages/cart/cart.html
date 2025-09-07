@@ -1,0 +1,268 @@
+<div class="min-h-screen flex flex-col">
+  <app-header></app-header>
+  <main class="flex-grow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+      <div *ngIf="isLoading" class="flex justify-center items-center my-8">
+        <svg class="loader w-20 h-20" viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20"></circle>
+        </svg>
+      </div>
+
+      <div
+        *ngIf="isLoading"
+        class="text-black text-lg font-semibold tracking-wide flex justify-center items-center my-8"
+      >
+        Loading, please wait...
+      </div>
+
+      <div
+        *ngIf="!isLoading && (!cart || cart.products.length === 0)"
+        class="flex flex-col items-center justify-center py-12"
+      >
+        <div class="text-center">
+          <svg
+            class="w-20 h-20 mx-auto text-gray-400 mb-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+            />
+          </svg>
+          <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+            Your cart is empty
+          </h2>
+          <p class="text-gray-500 mb-6">
+            Looks like you haven't added anything to your cart yet.
+          </p>
+          <a
+            routerLink="/"
+            class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+          >
+            Start Shopping
+          </a>
+        </div>
+      </div>
+
+      <ng-container *ngIf="!isLoading && cart && cart.products.length > 0">
+        <ng-container>
+          <div class="flex">
+          <div class="flex flex-col space-between lg:w-2/3 lg:pr-8">
+            <div
+              *ngFor="let currentProduct of cart.products"
+              class="lg:col-span-2 space-y-6"
+            >
+              <div
+                *ngIf="!currentProduct.hasPriceConflict"
+                class="bg-white rounded-lg shadow-sm p-6"
+              >
+                <div class="flex items-center space-x-4">
+                  <div class="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden">
+                    <img
+                      [src]="currentProduct.product.images[0]"
+                      [alt]="currentProduct.product.title"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="font-semibold text-gray-900">
+                      {{ currentProduct.product.title }}
+                    </h3>
+                    <p class="text-gray-600 text-sm">Size: M</p>
+                    <p class="text-primary font-semibold">
+                      {{ currentProduct.product.price }} LE
+                    </p>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <button
+                      class="w-8 h-8 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center justify-center"
+                    >
+                      -
+                    </button>
+                    <span class="w-12 text-center">1</span>
+                    <button
+                      class="w-8 h-8 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center justify-center"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button class="text-red-500 hover:text-red-700">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div
+                *ngIf="currentProduct.hasPriceConflict"
+                class="bg-yellow-50 border border-yellow-200 rounded-lg p-6"
+              >
+                <div class="flex items-start space-x-4">
+                  <div class="w-20 bg-gray-200 rounded-lg overflow-hidden">
+                    <img
+                      [src]="currentProduct.product.images[0]"
+                      [alt]="currentProduct.product.title"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center space-x-2 mb-2">
+                      <svg
+                        class="w-5 h-5 text-yellow-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                      <span class="text-yellow-800 font-semibold"
+                        >Price Changed</span
+                      >
+                    </div>
+                    <h3 class="font-semibold text-gray-900">
+                      {{ currentProduct.product.title }}
+                    </h3>
+                    <p class="text-gray-600 text-sm">Size: M</p>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-gray-500 line-through"
+                        >{{ currentProduct.cartPrice }} LE</span
+                      >
+                      <span class="text-primary font-semibold"
+                        >{{ currentProduct.product.price }} LE</span
+                      >
+                    </div>
+                    <p class="text-yellow-800 text-sm mt-2">
+                      The price of this item has changed. Do you want to keep it
+                      in your cart?
+                    </p>
+                  </div>
+                  <div class="flex flex-col space-y-2">
+                    <button
+                    (click)="keepItemInCart(currentProduct.product.id)"
+                      class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+                    >
+                      Keep Item
+                    </button>
+                    <button
+                      (click)="removeFromCart(currentProduct.product.id)"
+                      class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                <h2 class="text-xl font-semibold mb-6">Order Summary</h2>
+
+                <div class="space-y-4 mb-6">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Subtotal (3 items)</span>
+                    <span class="font-semibold">{{ cart.totalPrice }} LE</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Shipping</span>
+                    <span class="font-semibold text-green-600">Free</span>
+                  </div>
+                  <div class="border-t pt-4">
+                    <div class="flex justify-between text-lg font-bold">
+                      <span>Total</span>
+                      <span class="text-primary">{{ cart.totalPrice }} LE</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <button
+                    class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                  >
+                    Proceed to Checkout
+                  </button>
+                  <button
+                    class="w-full border border-primary text-primary py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors"
+                  >
+                    Continue Shopping
+                  </button>
+                </div>
+
+                <div class="mt-6 space-y-3 text-sm text-gray-600">
+                  <div class="flex items-center">
+                    <svg
+                      class="w-4 h-4 text-primary mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                      ></path>
+                    </svg>
+                    Free shipping across Egypt
+                  </div>
+                  <div class="flex items-center">
+                    <svg
+                      class="w-4 h-4 text-primary mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
+                      ></path>
+                    </svg>
+                    Cash on delivery available
+                  </div>
+                  <div class="flex items-center">
+                    <svg
+                      class="w-4 h-4 text-primary mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                      ></path>
+                    </svg>
+                    14-day return policy
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </main>
+  <app-footer></app-footer>
+</div>
